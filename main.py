@@ -149,19 +149,19 @@ def main():
     name = os.listdir(inp)[0]
     data = open(os.path.join(inp, name), 'rb').read()
     nums = list(map(int, data.split()))
-    it = iter(nums)
-    t = next(it)
+    pos = 0
+    t = nums[pos]; pos += 1
     out_lines = []
     for _ in range(t):
-        n = next(it); k = next(it)
-        grid = [next(it) for _ in range(n*n)]
+        n = nums[pos]; k = nums[pos+1]; pos += 2
+        grid = nums[pos:pos+n*n]; pos += n*n
         ineq = []
         for _ in range(k):
-            r1 = next(it); c1 = next(it); r2 = next(it); c2 = next(it)
+            r1, c1, r2, c2 = nums[pos:pos+4]; pos += 4
             ineq.append((r1*n+c1, r2*n+c2))
         sol = solve_one(n, grid, ineq)
         for r in range(n):
-            out_lines.append(' '.join(str(sol[r*n+c]) for c in range(n)))
+            out_lines.append(' '.join(map(str, sol[r*n:(r+1)*n])))
     os.makedirs(outp, exist_ok=True)
     with open(os.path.join(outp, name[:-3] + '.out' if name.endswith('.in') else name + '.out'), 'w') as f:
         f.write('\n'.join(out_lines) + '\n')
